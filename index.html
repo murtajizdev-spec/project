@@ -1,0 +1,1650 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FBISE Physics Class 9 - New Paper Pattern 2027 | Teacher Training Guide</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0f172a;
+            --secondary: #1e293b;
+            --accent: #38bdf8;
+            --accent2: #818cf8;
+            --accent3: #c084fc;
+            --success: #22c55e;
+            --warning: #f59e0b;
+            --danger: #ef4444;
+            --light: #f8fafc;
+            --gradient-1: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --gradient-2: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            --gradient-3: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+            --gradient-4: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);
+            --gradient-5: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+            --glass: rgba(255, 255, 255, 0.1);
+            --glass-border: rgba(255, 255, 255, 0.2);
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Inter', sans-serif;
+            background: var(--primary);
+            color: var(--light);
+            overflow-x: hidden;
+        }
+        .bg-animation {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: -1;
+            background: 
+                radial-gradient(ellipse at 20% 80%, rgba(120, 119, 198, 0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 20%, rgba(255, 119, 198, 0.15) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 40%, rgba(99, 102, 241, 0.2) 0%, transparent 50%);
+        }
+        .particles {
+            position: fixed; top: 0; left: 0;
+            width: 100%; height: 100%; z-index: -1;
+            overflow: hidden;
+        }
+        .particle {
+            position: absolute; width: 4px; height: 4px;
+            background: var(--accent); border-radius: 50%;
+            opacity: 0.6; animation: float 15s infinite;
+        }
+        @keyframes float {
+            0%, 100% { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+            10% { opacity: 1; } 90% { opacity: 1; }
+            100% { transform: translateY(-100vh) rotate(720deg); opacity: 0; }
+        }
+        .presentation { max-width: 1400px; margin: 0 auto; padding: 20px; }
+        .slide {
+            min-height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; padding: 60px 40px;
+            position: relative; border-radius: 24px;
+            margin-bottom: 40px;
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+            overflow: hidden;
+        }
+        .slide::before {
+            content: ''; position: absolute;
+            top: -50%; right: -20%; width: 600px; height: 600px;
+            background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+            opacity: 0.1; border-radius: 50%;
+        }
+        .nav-bar {
+            position: fixed; bottom: 30px; left: 50%;
+            transform: translateX(-50%); display: flex; gap: 10px;
+            z-index: 1000; background: rgba(15, 23, 42, 0.9);
+            padding: 12px 24px; border-radius: 50px;
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            box-shadow: 0 10px 40px rgba(0,0,0,0.3);
+        }
+        .nav-btn {
+            width: 40px; height: 40px; border-radius: 50%;
+            border: none; background: var(--glass); color: var(--light);
+            cursor: pointer; display: flex; align-items: center;
+            justify-content: center; transition: all 0.3s ease;
+            font-size: 14px;
+        }
+        .nav-btn:hover, .nav-btn.active {
+            background: var(--accent); transform: scale(1.1);
+        }
+        .slide-counter {
+            display: flex; align-items: center;
+            padding: 0 15px; font-weight: 600; color: var(--accent);
+        }
+        h1 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(2.5rem, 5vw, 4.5rem); font-weight: 700;
+            line-height: 1.1; margin-bottom: 20px;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        h2 {
+            font-family: 'Space Grotesk', sans-serif;
+            font-size: clamp(1.8rem, 3vw, 2.8rem); font-weight: 600;
+            margin-bottom: 24px; color: var(--light);
+        }
+        h3 { font-size: 1.4rem; font-weight: 600; margin-bottom: 16px; color: var(--accent); }
+        .subtitle {
+            font-size: 1.25rem; color: #94a3b8;
+            margin-bottom: 40px; max-width: 700px;
+        }
+        .hero-slide { text-align: center; align-items: center; }
+        .hero-badge {
+            display: inline-flex; align-items: center; gap: 10px;
+            background: var(--gradient-1); padding: 10px 24px;
+            border-radius: 50px; font-size: 0.9rem; font-weight: 600;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.3);
+        }
+        .hero-icon {
+            font-size: 5rem; margin-bottom: 30px;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .hero-stats {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 30px; margin-top: 50px; width: 100%; max-width: 900px;
+        }
+        .stat-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 30px; text-align: center;
+            backdrop-filter: blur(10px); transition: transform 0.3s ease;
+        }
+        .stat-card:hover { transform: translateY(-5px); }
+        .stat-number {
+            font-size: 2.5rem; font-weight: 800;
+            background: var(--gradient-3);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        .stat-label { font-size: 0.9rem; color: #94a3b8; margin-top: 8px; }
+        .cards-grid {
+            display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 24px; margin-top: 30px;
+        }
+        .card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 30px; backdrop-filter: blur(10px);
+            transition: all 0.3s ease; position: relative; overflow: hidden;
+        }
+        .card::before {
+            content: ''; position: absolute; top: 0; left: 0;
+            width: 100%; height: 4px; background: var(--gradient-3);
+        }
+        .card:hover {
+            transform: translateY(-5px); border-color: var(--accent);
+            box-shadow: 0 20px 40px rgba(56, 189, 248, 0.1);
+        }
+        .card-icon {
+            width: 60px; height: 60px; border-radius: 16px;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 1.5rem; margin-bottom: 20px; background: var(--gradient-1);
+        }
+        .card h3 { font-size: 1.2rem; margin-bottom: 12px; }
+        .card p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; }
+        .feature-list { list-style: none; margin-top: 20px; }
+        .feature-list li {
+            display: flex; align-items: center; gap: 12px;
+            padding: 12px 0; border-bottom: 1px solid rgba(255,255,255,0.05);
+            font-size: 0.95rem;
+        }
+        .feature-list li:last-child { border-bottom: none; }
+        .feature-icon {
+            width: 32px; height: 32px; border-radius: 8px;
+            display: flex; align-items: center; justify-content: center;
+            background: rgba(56, 189, 248, 0.2); color: var(--accent);
+            font-size: 0.8rem; flex-shrink: 0;
+        }
+        .teacher-tip {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(56, 189, 248, 0.1) 100%);
+            border: 1px solid rgba(34, 197, 94, 0.3); border-radius: 16px;
+            padding: 24px; margin-top: 30px; display: flex;
+            gap: 20px; align-items: flex-start;
+        }
+        .teacher-tip-icon {
+            width: 50px; height: 50px; border-radius: 12px;
+            background: var(--success); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.3rem; flex-shrink: 0;
+        }
+        .teacher-tip-content h4 { color: var(--success); font-size: 1.1rem; margin-bottom: 8px; }
+        .teacher-tip-content p { color: #94a3b8; font-size: 0.95rem; line-height: 1.6; }
+        .progress-container { margin: 30px 0; }
+        .progress-item { margin-bottom: 24px; }
+        .progress-header {
+            display: flex; justify-content: space-between;
+            margin-bottom: 8px; font-size: 0.95rem;
+        }
+        .progress-bar {
+            height: 12px; background: rgba(255,255,255,0.1);
+            border-radius: 6px; overflow: hidden;
+        }
+        .progress-fill {
+            height: 100%; border-radius: 6px;
+            transition: width 1s ease; position: relative;
+        }
+        .progress-fill::after {
+            content: ''; position: absolute; top: 0; left: 0; right: 0; bottom: 0;
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.3), transparent);
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer { 0% { transform: translateX(-100%); } 100% { transform: translateX(100%); } }
+        .marking-grid {
+            display: grid; grid-template-columns: repeat(2, 1fr);
+            gap: 20px; margin-top: 30px;
+        }
+        .mark-card {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px; padding: 24px; display: flex;
+            align-items: center; gap: 20px;
+        }
+        .mark-circle {
+            width: 70px; height: 70px; border-radius: 50%;
+            background: var(--gradient-1); display: flex;
+            align-items: center; justify-content: center;
+            font-size: 1.5rem; font-weight: 800; flex-shrink: 0;
+        }
+        .mark-info h4 { font-size: 1.1rem; margin-bottom: 4px; }
+        .mark-info p { font-size: 0.85rem; color: #94a3b8; }
+        .question-types {
+            display: grid; grid-template-columns: repeat(3, 1fr);
+            gap: 24px; margin-top: 30px;
+        }
+        .qtype-card {
+            background: var(--glass); border: 2px solid transparent;
+            border-radius: 20px; padding: 30px; text-align: center;
+            transition: all 0.3s ease; position: relative;
+        }
+        .qtype-card.knowledge { border-color: rgba(34, 197, 94, 0.3); }
+        .qtype-card.understanding { border-color: rgba(56, 189, 248, 0.3); }
+        .qtype-card.application { border-color: rgba(192, 132, 252, 0.3); }
+        .qtype-card:hover { transform: translateY(-8px); box-shadow: 0 20px 40px rgba(0,0,0,0.2); }
+        .qtype-badge {
+            display: inline-block; padding: 6px 16px; border-radius: 20px;
+            font-size: 0.8rem; font-weight: 700; text-transform: uppercase;
+            letter-spacing: 1px; margin-bottom: 20px;
+        }
+        .qtype-card.knowledge .qtype-badge { background: rgba(34, 197, 94, 0.2); color: var(--success); }
+        .qtype-card.understanding .qtype-badge { background: rgba(56, 189, 248, 0.2); color: var(--accent); }
+        .qtype-card.application .qtype-badge { background: rgba(192, 132, 252, 0.2); color: var(--accent3); }
+        .qtype-icon { font-size: 3rem; margin-bottom: 20px; }
+        .qtype-card.knowledge .qtype-icon { color: var(--success); }
+        .qtype-card.understanding .qtype-icon { color: var(--accent); }
+        .qtype-card.application .qtype-icon { color: var(--accent3); }
+        .qtype-example {
+            background: rgba(0,0,0,0.2); border-radius: 12px; padding: 16px;
+            margin-top: 20px; text-align: left; font-size: 0.85rem;
+            color: #cbd5e1; font-style: italic;
+        }
+        .timeline { position: relative; padding-left: 40px; margin-top: 30px; }
+        .timeline::before {
+            content: ''; position: absolute; left: 15px; top: 0; bottom: 0;
+            width: 2px; background: var(--gradient-1);
+        }
+        .timeline-item {
+            position: relative; margin-bottom: 30px; padding: 24px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 16px;
+        }
+        .timeline-item::before {
+            content: ''; position: absolute; left: -33px; top: 28px;
+            width: 16px; height: 16px; border-radius: 50%;
+            background: var(--accent); border: 3px solid var(--primary);
+        }
+        .timeline-number {
+            position: absolute; left: -55px; top: 24px;
+            width: 30px; height: 30px; border-radius: 50%;
+            background: var(--gradient-1); display: flex;
+            align-items: center; justify-content: center;
+            font-weight: 700; font-size: 0.8rem;
+        }
+        .formula-box {
+            background: rgba(0,0,0,0.3); border: 1px solid rgba(56, 189, 248, 0.3);
+            border-radius: 12px; padding: 16px 24px;
+            font-family: 'Space Grotesk', monospace; font-size: 1.1rem;
+            color: var(--accent); display: inline-block; margin: 10px 0;
+        }
+        .section-tag {
+            display: inline-flex; align-items: center; gap: 8px;
+            background: var(--glass); border: 1px solid var(--glass-border);
+            padding: 8px 20px; border-radius: 50px; font-size: 0.85rem;
+            font-weight: 600; color: var(--accent); margin-bottom: 20px;
+        }
+        .interactive-demo {
+            background: var(--glass); border: 1px solid var(--glass-border);
+            border-radius: 20px; padding: 30px; margin-top: 30px;
+        }
+        .demo-tabs {
+            display: flex; gap: 10px; margin-bottom: 24px; flex-wrap: wrap;
+        }
+        .demo-tab {
+            padding: 10px 20px; border-radius: 10px;
+            border: 1px solid var(--glass-border); background: transparent;
+            color: var(--light); cursor: pointer; transition: all 0.3s ease;
+            font-size: 0.9rem;
+        }
+        .demo-tab.active, .demo-tab:hover {
+            background: var(--accent); border-color: var(--accent); color: var(--primary);
+        }
+        .demo-content { display: none; }
+        .demo-content.active { display: block; animation: fadeInUp 0.5s ease; }
+        @keyframes fadeInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .animate-in { animation: fadeInUp 0.8s ease forwards; }
+        .delay-1 { animation-delay: 0.1s; }
+        .delay-2 { animation-delay: 0.2s; }
+        .delay-3 { animation-delay: 0.3s; }
+        .delay-4 { animation-delay: 0.4s; }
+
+        /* Model Paper Table Styles */
+        .model-paper-table {
+            width: 100%; border-collapse: collapse;
+            margin-top: 20px; font-size: 0.85rem;
+        }
+        .model-paper-table th {
+            background: var(--gradient-1); padding: 12px;
+            text-align: left; font-weight: 600;
+        }
+        .model-paper-table td {
+            padding: 10px 12px; border-bottom: 1px solid rgba(255,255,255,0.05);
+            vertical-align: top;
+        }
+        .model-paper-table tr:nth-child(even) {
+            background: rgba(255,255,255,0.02);
+        }
+        .model-paper-table tr:hover {
+            background: rgba(56, 189, 248, 0.05);
+        }
+        .mcq-option {
+            display: inline-block; padding: 2px 8px;
+            border-radius: 4px; margin-right: 4px;
+            font-size: 0.75rem; font-weight: 600;
+        }
+        .opt-a { background: rgba(239,68,68,0.2); color: #fca5a5; }
+        .opt-b { background: rgba(34,197,94,0.2); color: #86efac; }
+        .opt-c { background: rgba(59,130,246,0.2); color: #93c5fd; }
+        .opt-d { background: rgba(245,158,11,0.2); color: #fcd34d; }
+        .scenario-box {
+            background: rgba(56, 189, 248, 0.1);
+            border-left: 4px solid var(--accent);
+            padding: 16px; margin: 20px 0;
+            border-radius: 0 12px 12px 0;
+            font-size: 0.9rem;
+        }
+        .scenario-title {
+            color: var(--accent); font-weight: 700;
+            margin-bottom: 8px; font-size: 1rem;
+        }
+        .or-divider {
+            display: flex; align-items: center;
+            justify-content: center; margin: 20px 0;
+            font-weight: 700; color: var(--accent);
+            font-size: 1.2rem;
+        }
+        .or-divider::before,
+        .or-divider::after {
+            content: ''; flex: 1; height: 1px;
+            background: var(--glass-border); margin: 0 20px;
+        }
+        .marks-badge {
+            display: inline-block; padding: 4px 12px;
+            border-radius: 20px; font-size: 0.75rem;
+            font-weight: 700; background: var(--gradient-1);
+            margin-left: 10px;
+        }
+
+        @media (max-width: 768px) {
+            .slide { padding: 40px 20px; }
+            .hero-stats { grid-template-columns: 1fr; }
+            .question-types { grid-template-columns: 1fr; }
+            .cards-grid { grid-template-columns: 1fr; }
+            .marking-grid { grid-template-columns: 1fr; }
+            .model-paper-table { font-size: 0.75rem; }
+            .model-paper-table td { padding: 6px; }
+        }
+        @media print {
+            .nav-bar { display: none; }
+            .slide { page-break-after: always; min-height: auto; }
+            .bg-animation, .particles { display: none; }
+            body { background: white; color: black; }
+        }
+        ::-webkit-scrollbar { width: 8px; }
+        ::-webkit-scrollbar-track { background: var(--primary); }
+        ::-webkit-scrollbar-thumb { background: var(--accent); border-radius: 4px; }
+    </style>
+<base target="_blank">
+</head>
+<body>
+    <div class="bg-animation"></div>
+    <div class="particles" id="particles"></div>
+    <div class="presentation">
+
+        <!-- SLIDE 1: Title Slide -->
+        <div class="slide hero-slide" id="slide-1">
+            <div class="hero-badge animate-in">
+                <i class="fas fa-atom"></i>
+                FBISE Federal Board of Intermediate & Secondary Education, Islamabad
+            </div>
+            <div class="hero-icon animate-in delay-1">
+                <i class="fas fa-atom"></i>
+            </div>
+            <h1 class="animate-in delay-2">New Paper Pattern 2027</h1>
+            <h2 style="font-size: 1.5rem; color: #94a3b8;" class="animate-in delay-2">Physics Class 9 (SSC-I)</h2>
+            <p class="subtitle animate-in delay-3">
+                A comprehensive teacher training guide for implementing the new assessment framework 
+                focused on Knowledge, Understanding & Application
+            </p>
+            <div class="hero-stats animate-in delay-4">
+                <div class="stat-card">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">MCQs Section</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">50%</div>
+                    <div class="stat-label">Subjective Section</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number">3</div>
+                    <div class="stat-label">Cognitive Levels</div>
+                </div>
+            </div>
+            <div class="teacher-tip animate-in delay-4">
+                <div class="teacher-tip-icon">
+                    <i class="fas fa-lightbulb"></i>
+                </div>
+                <div class="teacher-tip-content">
+                    <h4>Teacher's Focus Point</h4>
+                    <p>This new pattern bridges the gap between school education and competitive exams (ECAT/MDCAT). 
+                    Emphasize conceptual understanding over rote memorization. Every question now maps to specific cognitive levels.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 2: Why the Change? -->
+        <div class="slide" id="slide-2">
+            <div class="section-tag">
+                <i class="fas fa-bullseye"></i>
+                Purpose & Vision
+            </div>
+            <h1>Why This Change?</h1>
+            <p class="subtitle">Preparing students for ECAT, MDCAT and real-world problem solving through quality education</p>
+            <div class="cards-grid">
+                <div class="card animate-in">
+                    <div class="card-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Enhances Conceptual Clarity</h3>
+                    <p>Students understand deeply, think clearly, and build strong foundational concepts rather than memorizing facts.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Deep concept understanding</li>
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Clear logical thinking</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-1">
+                    <div class="card-icon" style="background: var(--gradient-2);">
+                        <i class="fas fa-puzzle-piece"></i>
+                    </div>
+                    <h3>Improves Problem Solving</h3>
+                    <p>Students analyze better, solve smarter, and tackle every challenge with confidence and logical reasoning.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Analytical thinking skills</li>
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Real-world application</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-2">
+                    <div class="card-icon" style="background: var(--gradient-3);">
+                        <i class="fas fa-clock"></i>
+                    </div>
+                    <h3>Strengthens Time Management</h3>
+                    <p>Students plan better, manage time wisely, and perform at their best in every examination scenario.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Exam strategy building</li>
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Efficient problem solving</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-3">
+                    <div class="card-icon" style="background: var(--gradient-4);">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>Builds Competitive Confidence</h3>
+                    <p>Makes students exam-ready, stress-ready, and future-ready for ECAT and MDCAT entrance tests.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Competitive exam alignment</li>
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Stress management</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-4">
+                    <div class="card-icon" style="background: var(--gradient-5);">
+                        <i class="fas fa-bridge"></i>
+                    </div>
+                    <h3>Bridges School-Entry Gap</h3>
+                    <p>Aligns classroom learning with real-world competitive exams and higher education requirements.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Smooth transition to college</li>
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Practical knowledge focus</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-4">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <h3>A Step Towards Quality Education</h3>
+                    <p>Transforming assessment to promote real learning, critical thinking, and brighter futures for all students.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Quality over quantity</li>
+                        <li><span class="feature-icon"><i class="fas fa-check"></i></span>Holistic development</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 3: Paper Pattern Overview -->
+        <div class="slide" id="slide-3">
+            <div class="section-tag">
+                <i class="fas fa-file-alt"></i>
+                Structure
+            </div>
+            <h1>Paper Pattern Overview</h1>
+            <p class="subtitle">50% MCQs + 50% Subjective = 100% Conceptual Assessment</p>
+            <div class="progress-container">
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span><i class="fas fa-list-check" style="color: var(--accent);"></i> Section A: MCQs (Objective)</span>
+                        <span style="color: var(--accent); font-weight: 700;">50%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%; background: var(--gradient-3);"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 8px;">
+                        60 MCQs (including scenario-based) | Time: 1.5 hours | Marks: 30
+                    </p>
+                </div>
+                <div class="progress-item">
+                    <div class="progress-header">
+                        <span><i class="fas fa-pen-to-square" style="color: var(--accent3);"></i> Section B: Subjective (Structured)</span>
+                        <span style="color: var(--accent3); font-weight: 700;">50%</span>
+                    </div>
+                    <div class="progress-bar">
+                        <div class="progress-fill" style="width: 50%; background: var(--gradient-1);"></div>
+                    </div>
+                    <p style="font-size: 0.85rem; color: #94a3b8; margin-top: 8px;">
+                        Short & Long Questions with OR choices | Time: 1.5 hours | Marks: 30
+                    </p>
+                </div>
+            </div>
+            <div class="marking-grid">
+                <div class="mark-card">
+                    <div class="mark-circle" style="background: var(--gradient-3);">30</div>
+                    <div class="mark-info">
+                        <h4>Section A Total</h4>
+                        <p>60 MCQs x 0.5 marks each<br>+ Scenario-based questions</p>
+                    </div>
+                </div>
+                <div class="mark-card">
+                    <div class="mark-circle" style="background: var(--gradient-1);">30</div>
+                    <div class="mark-info">
+                        <h4>Section B Total</h4>
+                        <p>Short Questions (3 marks) + Long Questions (5-6 marks)<br>With internal choice (OR)</p>
+                    </div>
+                </div>
+            </div>
+            <div class="teacher-tip">
+                <div class="teacher-tip-icon">
+                    <i class="fas fa-chalkboard-user"></i>
+                </div>
+                <div class="teacher-tip-content">
+                    <h4>Teaching Strategy</h4>
+                    <p>Train students to attempt ALL questions. The "OR" option means students choose one question from two options. 
+                    Encourage time allocation: 1 min per MCQ, 5-7 min per short question, 12-15 min per long question.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 4: Cognitive Levels with PHYSICS Examples -->
+        <div class="slide" id="slide-4">
+            <div class="section-tag">
+                <i class="fas fa-layer-group"></i>
+                Assessment Framework
+            </div>
+            <h1>Three Cognitive Levels in SLOs</h1>
+            <p class="subtitle">Every Student Learning Outcome (SLO) is mapped to a specific cognitive level with PHYSICS-specific examples</p>
+
+            <div class="question-types">
+                <div class="qtype-card knowledge animate-in">
+                    <div class="qtype-badge">Knowledge-Based</div>
+                    <div class="qtype-icon"><i class="fas fa-lightbulb"></i></div>
+                    <h3 style="color: var(--success);">The Foundation</h3>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">
+                        Lowest level requiring recall and identification of information in the same form as presented.
+                    </p>
+                    <div class="qtype-example">
+                        <strong style="color: var(--success);">PHYSICS Example 1:</strong><br>
+                        "Which unit belongs to a derived quantity?"<br>
+                        <span style="color: var(--success);">A: Newton (N)</span><br><br>
+
+                        <strong style="color: var(--success);">PHYSICS Example 2:</strong><br>
+                        "A device measures a charge of 3000 nC. Convert it into microcoulombs (uC)."<br>
+                        <span style="color: var(--success);">A: 3 uC</span><br><br>
+
+                        <strong style="color: var(--success);">PHYSICS Example 3:</strong><br>
+                        "Which fundamental force is the strongest of all?"<br>
+                        <span style="color: var(--success);">A: Strong nuclear force</span><br><br>
+
+                        <strong>Key Words:</strong> Define, List, Name, Identify, What, State, Recall
+                    </div>
+                </div>
+
+                <div class="qtype-card understanding animate-in delay-1">
+                    <div class="qtype-badge">Understanding-Based</div>
+                    <div class="qtype-icon"><i class="fas fa-book-open"></i></div>
+                    <h3 style="color: var(--accent);">Making Connections</h3>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">
+                        Tests ability to summarize, describe in own words, combine data, and express ideas clearly.
+                    </p>
+                    <div class="qtype-example">
+                        <strong style="color: var(--accent);">PHYSICS Example 1:</strong><br>
+                        "Explain why digital signals are more resistant to noise and interference than analog signals."<br>
+                        <span style="color: var(--accent);">(Requires explanation of discrete vs continuous nature)</span><br><br>
+
+                        <strong style="color: var(--accent);">PHYSICS Example 2:</strong><br>
+                        "Why does a heavy object resist change in its motion?"<br>
+                        <span style="color: var(--accent);">A: It has greater inertia (requires understanding of mass-inertia relationship)</span><br><br>
+
+                        <strong style="color: var(--accent);">PHYSICS Example 3:</strong><br>
+                        "Explain why a NOT gate is also called an inverter. What will be the output if the input is 0?"<br>
+                        <span style="color: var(--accent);">(Requires logical reasoning about gate behavior)</span><br><br>
+
+                        <strong>Key Words:</strong> Explain, Describe, Compare, Discuss, Why, Outline
+                    </div>
+                </div>
+
+                <div class="qtype-card application animate-in delay-2">
+                    <div class="qtype-badge">Application-Based</div>
+                    <div class="qtype-icon"><i class="fas fa-gears"></i></div>
+                    <h3 style="color: var(--accent3);">Real-World Use</h3>
+                    <p style="color: #94a3b8; font-size: 0.9rem;">
+                        Requires applying knowledge to new situations, solving problems, and performing calculations.
+                    </p>
+                    <div class="qtype-example">
+                        <strong style="color: var(--accent3);">PHYSICS Example 1:</strong><br>
+                        "A logic circuit is built using an OR gate followed by a NOT gate. If inputs to OR gate are x=1 and y=0, what will be the final output? Show the steps."<br>
+                        <span style="color: var(--accent3);">(Step-by-step circuit analysis)</span><br><br>
+
+                        <strong style="color: var(--accent3);">PHYSICS Example 2:</strong><br>
+                        "A car travels 150 m in 10 seconds. What is its speed?"<br>
+                        <span style="color: var(--accent3);">A: v = d/t = 150/10 = 15 m/s (Calculation required)</span><br><br>
+
+                        <strong style="color: var(--accent3);">PHYSICS Example 3:</strong><br>
+                        "A roller coaster car of mass 500 kg starts from rest at the top of a hill 20 m high. Calculate its Gravitational PE at the top."<br>
+                        <span style="color: var(--accent3);">(PE = mgh = 500 x 9.8 x 20 = 98,000 J)</span><br><br>
+
+                        <strong>Key Words:</strong> Calculate, Solve, Apply, Show, Demonstrate, Find
+                    </div>
+                </div>
+            </div>
+
+            <div class="teacher-tip" style="margin-top: 40px;">
+                <div class="teacher-tip-icon" style="background: var(--warning);">
+                    <i class="fas fa-triangle-exclamation"></i>
+                </div>
+                <div class="teacher-tip-content">
+                    <h4 style="color: var(--warning);">Common Student Mistakes to Avoid</h4>
+                    <p>Students often write "chalo mat rako, chalo mat rako" (just pass somehow). 
+                    <strong>Teach them:</strong> "Samjhe kaha kya tha, mehnat kara kar mohabbat karli" (Understand what was taught, work hard and fall in love with learning). 
+                    Focus on understanding, not just passing!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 5: COMPLETE MODEL PAPER - Section A (MCQs) -->
+        <div class="slide" id="slide-5">
+            <div class="section-tag">
+                <i class="fas fa-file-alt"></i>
+                Complete Model Paper 2026-2027
+            </div>
+            <h1>Section A: MCQs (30 Marks)</h1>
+            <p class="subtitle">Federal Board SSC-I Examination Physics Model Question Paper | Time: 1.5 Hours | 60 Questions</p>
+
+            <div class="interactive-demo">
+                <div class="demo-tabs">
+                    <button class="demo-tab active" onclick="showTab('mcq1-20')">Q1-Q20</button>
+                    <button class="demo-tab" onclick="showTab('mcq21-40')">Q21-Q40</button>
+                    <button class="demo-tab" onclick="showTab('scenario1-3')">Scenario 1-3</button>
+                    <button class="demo-tab" onclick="showTab('scenario4-5')">Scenario 4-5</button>
+                </div>
+
+                <div id="mcq1-20" class="demo-content active">
+                    <table class="model-paper-table">
+                        <thead>
+                            <tr>
+                                <th style="width:5%">#</th>
+                                <th style="width:55%">Question</th>
+                                <th style="width:40%">Options</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td>1</td>
+                                <td>A device measures a charge of 3000 nC. Convert it into microcoulombs (uC).</td>
+                                <td><span class="mcq-option opt-a">A</span> 0.03 uC <span class="mcq-option opt-b">B</span> 3 uC <span class="mcq-option opt-c">C</span> 30 uC <span class="mcq-option opt-d">D</span> 300 uC</td>
+                            </tr>
+                            <tr>
+                                <td>2</td>
+                                <td>A cyclist moves 2 km in 4 minutes. What is the speed in m/s?</td>
+                                <td><span class="mcq-option opt-a">A</span> 4 m/s <span class="mcq-option opt-b">B</span> 8.3 m/s <span class="mcq-option opt-c">C</span> 12 m/s <span class="mcq-option opt-d">D</span> 16.3 m/s</td>
+                            </tr>
+                            <tr>
+                                <td>3</td>
+                                <td>Which fundamental force is the strongest of all?</td>
+                                <td><span class="mcq-option opt-a">A</span> Gravitational <span class="mcq-option opt-b">B</span> Electro-weak <span class="mcq-option opt-c">C</span> Strong force <span class="mcq-option opt-d">D</span> Magnetic</td>
+                            </tr>
+                            <tr>
+                                <td>4</td>
+                                <td>What is a reasonable estimate for the mass of a physics textbook?</td>
+                                <td><span class="mcq-option opt-a">A</span> 2 mg <span class="mcq-option opt-b">B</span> 1 kg <span class="mcq-option opt-c">C</span> 10 kg <span class="mcq-option opt-d">D</span> 1 g</td>
+                            </tr>
+                            <tr>
+                                <td>5</td>
+                                <td>Which unit belongs to a derived quantity?</td>
+                                <td><span class="mcq-option opt-a">A</span> Second (s) <span class="mcq-option opt-b">B</span> Kelvin (K) <span class="mcq-option opt-c">C</span> Meter (m) <span class="mcq-option opt-d">D</span> Newton (N)</td>
+                            </tr>
+                            <tr>
+                                <td>6</td>
+                                <td>If two unequal forces act parallel but in opposite directions, the forces are:</td>
+                                <td><span class="mcq-option opt-a">A</span> Unlike parallel forces <span class="mcq-option opt-b">B</span> Balanced forces <span class="mcq-option opt-c">C</span> Like parallel forces <span class="mcq-option opt-d">D</span> Centripetal forces</td>
+                            </tr>
+                            <tr>
+                                <td>7</td>
+                                <td>A hypothesis is best described as:</td>
+                                <td><span class="mcq-option opt-a">A</span> A testable prediction <span class="mcq-option opt-b">B</span> A universally accepted fact <span class="mcq-option opt-c">C</span> A mathematical equation <span class="mcq-option opt-d">D</span> A proven theory</td>
+                            </tr>
+                            <tr>
+                                <td>8</td>
+                                <td>When a soft iron piece is placed near a magnet, it:</td>
+                                <td><span class="mcq-option opt-a">A</span> Becomes a permanent magnet <span class="mcq-option opt-b">B</span> Loses its mass <span class="mcq-option opt-c">C</span> Gets temporary poles (N and S) <span class="mcq-option opt-d">D</span> Repels the magnet</td>
+                            </tr>
+                            <tr>
+                                <td>9</td>
+                                <td>Why does a heavy object resist change in its motion?</td>
+                                <td><span class="mcq-option opt-a">A</span> It has greater inertia <span class="mcq-option opt-b">B</span> It has more speed <span class="mcq-option opt-c">C</span> It has more friction <span class="mcq-option opt-d">D</span> It has no force</td>
+                            </tr>
+                            <tr>
+                                <td>10</td>
+                                <td>Which one of the following is the correct formula for magnetic field of a solenoid?</td>
+                                <td><span class="mcq-option opt-a">A</span> B = un/l <span class="mcq-option opt-b">B</span> B = u0nl <span class="mcq-option opt-c">C</span> B = nl/u0 <span class="mcq-option opt-d">D</span> B = n0l</td>
+                            </tr>
+                            <tr>
+                                <td>11</td>
+                                <td>A scientist who studies matter, energy, and their interactions is called a:</td>
+                                <td><span class="mcq-option opt-a">A</span> Chemist <span class="mcq-option opt-b">B</span> Biologist <span class="mcq-option opt-c">C</span> Engineer <span class="mcq-option opt-d">D</span> Physicist</td>
+                            </tr>
+                            <tr>
+                                <td>12</td>
+                                <td>Which pair correctly shows base quantity and its unit?</td>
+                                <td><span class="mcq-option opt-a">A</span> Temperature - kg <span class="mcq-option opt-b">B</span> Time - m <span class="mcq-option opt-c">C</span> Mass - kg <span class="mcq-option opt-d">D</span> Speed - s</td>
+                            </tr>
+                            <tr>
+                                <td>13</td>
+                                <td>The study of electricity and magnetism together is known as:</td>
+                                <td><span class="mcq-option opt-a">A</span> Electromagnetism <span class="mcq-option opt-b">B</span> Nuclear Physics <span class="mcq-option opt-c">C</span> Classical Mechanics <span class="mcq-option opt-d">D</span> Particle Physics</td>
+                            </tr>
+                            <tr>
+                                <td>14</td>
+                                <td>A car travels 150 m in 10 seconds. What is its speed?</td>
+                                <td><span class="mcq-option opt-a">A</span> 5 m/s <span class="mcq-option opt-b">B</span> 10 m/s <span class="mcq-option opt-c">C</span> 15 m/s <span class="mcq-option opt-d">D</span> 20 m/s</td>
+                            </tr>
+                            <tr>
+                                <td>15</td>
+                                <td>Which statement best explains why displacement is a vector quantity?</td>
+                                <td><span class="mcq-option opt-a">A</span> It has only magnitude <span class="mcq-option opt-b">B</span> It depends on path length <span class="mcq-option opt-c">C</span> It has magnitude and direction <span class="mcq-option opt-d">D</span> It is measured in meters</td>
+                            </tr>
+                            <tr>
+                                <td>16</td>
+                                <td>When a north pole of a magnet is placed in an external magnetic field, it:</td>
+                                <td><span class="mcq-option opt-a">A</span> Always moves toward east <span class="mcq-option opt-b">B</span> Experiences a force <span class="mcq-option opt-c">C</span> Becomes a south pole <span class="mcq-option opt-d">D</span> Stops producing a field</td>
+                            </tr>
+                            <tr>
+                                <td>17</td>
+                                <td>A gun recoils backward when a bullet is fired because:</td>
+                                <td><span class="mcq-option opt-a">A</span> The gun is heavier <span class="mcq-option opt-b">B</span> Air pushes the gun <span class="mcq-option opt-c">C</span> The bullet loses speed <span class="mcq-option opt-d">D</span> Reaction forces act on gun</td>
+                            </tr>
+                            <tr>
+                                <td>18</td>
+                                <td>If a bar magnet is cut in half it will become:</td>
+                                <td><span class="mcq-option opt-a">A</span> The same magnet <span class="mcq-option opt-b">B</span> Un-magnetized <span class="mcq-option opt-c">C</span> A monopole <span class="mcq-option opt-d">D</span> Magnet of less strength</td>
+                            </tr>
+                            <tr>
+                                <td>19</td>
+                                <td>In scientific research, a theory is:</td>
+                                <td><span class="mcq-option opt-a">A</span> A guess with no evidence <span class="mcq-option opt-b">B</span> A personal opinion <span class="mcq-option opt-c">C</span> A rule that never changes <span class="mcq-option opt-d">D</span> Explanation based on experiments</td>
+                            </tr>
+                            <tr>
+                                <td>20</td>
+                                <td>Ball dropped freely from a tower reaches ground in 4s, the speed of impact of ball is:</td>
+                                <td><span class="mcq-option opt-a">A</span> 0 m/s <span class="mcq-option opt-b">B</span> 2.45 m/s <span class="mcq-option opt-c">C</span> 19.6 m/s <span class="mcq-option opt-d">D</span> 39.2 m/s</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="mcq21-40" class="demo-content">
+                    <table class="model-paper-table">
+                        <thead>
+                            <tr><th style="width:5%">#</th><th style="width:55%">Question</th><th style="width:40%">Options</th></tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>21</td><td>A mosquito flying in different directions shows:</td><td><span class="mcq-option opt-a">A</span> Linear motion <span class="mcq-option opt-b">B</span> Random motion <span class="mcq-option opt-c">C</span> Circular motion <span class="mcq-option opt-d">D</span> Vibratory motion</td></tr>
+                            <tr><td>22</td><td>When a body moves in a circular path, its velocity is:</td><td><span class="mcq-option opt-a">A</span> Constant <span class="mcq-option opt-b">B</span> Variable <span class="mcq-option opt-c">C</span> Zero <span class="mcq-option opt-d">D</span> Increasing</td></tr>
+                            <tr><td>23</td><td>The force which opposes the relative motion between two surfaces in contact is known as:</td><td><span class="mcq-option opt-a">A</span> Friction <span class="mcq-option opt-b">B</span> Gravitation <span class="mcq-option opt-c">C</span> Electrostatic force <span class="mcq-option opt-d">D</span> Nuclear force</td></tr>
+                            <tr><td>24</td><td>What will be weight of a 5kg object on moon where gravitational acceleration is 1.6 m/s^2?</td><td><span class="mcq-option opt-a">A</span> 1.6 N <span class="mcq-option opt-b">B</span> 8 N <span class="mcq-option opt-c">C</span> 9.8 N <span class="mcq-option opt-d">D</span> 80 N</td></tr>
+                            <tr><td>25</td><td>Which of the followings is a greatest prefix?</td><td><span class="mcq-option opt-a">A</span> Deca <span class="mcq-option opt-b">B</span> Deci <span class="mcq-option opt-c">C</span> Milli <span class="mcq-option opt-d">D</span> Nano</td></tr>
+                            <tr><td>26</td><td>joule (J) is the unit of work which is equal to:</td><td><span class="mcq-option opt-a">A</span> Newton <span class="mcq-option opt-b">B</span> kg m s^-2 <span class="mcq-option opt-c">C</span> Watt second <span class="mcq-option opt-d">D</span> Newton meter</td></tr>
+                            <tr><td>27</td><td>A car, an elephant and a cricket ball have same kinetic energies. Which of these have greater speed?</td><td><span class="mcq-option opt-a">A</span> Car <span class="mcq-option opt-b">B</span> Elephant <span class="mcq-option opt-c">C</span> Cricket ball <span class="mcq-option opt-d">D</span> All have same speed</td></tr>
+                            <tr><td>28</td><td>Magnetic field lines:</td><td><span class="mcq-option opt-a">A</span> Are farthest at poles <span class="mcq-option opt-b">B</span> Intersect each other <span class="mcq-option opt-c">C</span> Never intersect each other <span class="mcq-option opt-d">D</span> Do not pass in vacuum</td></tr>
+                            <tr><td>29</td><td>The Branch of Physics that is most important when studying how glasses help people see:</td><td><span class="mcq-option opt-a">A</span> Thermodynamics <span class="mcq-option opt-b">B</span> Electromagnetism <span class="mcq-option opt-c">C</span> Mechanics <span class="mcq-option opt-d">D</span> Optics</td></tr>
+                            <tr><td>30</td><td>1 picogram =</td><td><span class="mcq-option opt-a">A</span> 10^-3 g <span class="mcq-option opt-b">B</span> 10^-6 g <span class="mcq-option opt-c">C</span> 10^-12 g <span class="mcq-option opt-d">D</span> 10^-15 g</td></tr>
+                            <tr><td>31</td><td>A bird accelerates at 0.3 m/s^2 for 3 s. Delta v is:</td><td><span class="mcq-option opt-a">A</span> 0.9 m/s <span class="mcq-option opt-b">B</span> 1.5 m/s <span class="mcq-option opt-c">C</span> 1.95 m/s <span class="mcq-option opt-d">D</span> 2.4 m/s</td></tr>
+                            <tr><td>32</td><td>Torque in a rotating fan of blade length 0.5 m due to a 1 N force is:</td><td><span class="mcq-option opt-a">A</span> 0.5 Nm <span class="mcq-option opt-b">B</span> 2 Nm <span class="mcq-option opt-c">C</span> -0.5 Nm <span class="mcq-option opt-d">D</span> 0 Nm</td></tr>
+                            <tr><td>33</td><td>F = 15 N and x = 1.5 m then spring constant 'k' is:</td><td><span class="mcq-option opt-a">A</span> 10 N/m <span class="mcq-option opt-b">B</span> 10 Nm <span class="mcq-option opt-c">C</span> 0.1 N/m^2 <span class="mcq-option opt-d">D</span> 5 N^-1 m^-1</td></tr>
+                            <tr><td>34</td><td>A machine lifts a 200 N load to a height of 30 m in 50 seconds. Average power of machine is:</td><td><span class="mcq-option opt-a">A</span> 1.33 W <span class="mcq-option opt-b">B</span> 60 W <span class="mcq-option opt-c">C</span> 120 W <span class="mcq-option opt-d">D</span> 6000 W</td></tr>
+                            <tr><td>35</td><td>Ability of thermometer to show temperature variations uniformly and equally is called:</td><td><span class="mcq-option opt-a">A</span> Range <span class="mcq-option opt-b">B</span> Linearity <span class="mcq-option opt-c">C</span> Sensitivity <span class="mcq-option opt-d">D</span> Reliability</td></tr>
+                            <tr><td>36</td><td>An electromagnet can be found in:</td><td><span class="mcq-option opt-a">A</span> Refrigerator <span class="mcq-option opt-b">B</span> Digital clock <span class="mcq-option opt-c">C</span> Solar panel <span class="mcq-option opt-d">D</span> Electric fan</td></tr>
+                            <tr><td>37</td><td>In loudspeakers the material used is:</td><td><span class="mcq-option opt-a">A</span> Diamagnetic <span class="mcq-option opt-b">B</span> Paramagnetic <span class="mcq-option opt-c">C</span> Ferromagnetic <span class="mcq-option opt-d">D</span> Non-magnetic</td></tr>
+                            <tr><td>38</td><td>A car changes its velocity from 20 m/s to 56 m/s in 2 s. Its acceleration is:</td><td><span class="mcq-option opt-a">A</span> 28 m/s^2 <span class="mcq-option opt-b">B</span> 36 m/s^2 <span class="mcq-option opt-c">C</span> 10 m/s^2 <span class="mcq-option opt-d">D</span> 18 m/s^2</td></tr>
+                            <tr><td>39</td><td>A spanner of length 30 cm uses a force of 150 N to open a tight nut. The torque is:</td><td><span class="mcq-option opt-a">A</span> 10 Nm <span class="mcq-option opt-b">B</span> 25 Nm <span class="mcq-option opt-c">C</span> 35 Nm <span class="mcq-option opt-d">D</span> 45 Nm</td></tr>
+                            <tr><td>40</td><td>Magnetic field is strongest where magnetic field lines are:</td><td><span class="mcq-option opt-a">A</span> Closest <span class="mcq-option opt-b">B</span> Farthest <span class="mcq-option opt-c">C</span> Mutually perpendicular <span class="mcq-option opt-d">D</span> Parallel</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="scenario1-3" class="demo-content">
+                    <div class="scenario-box">
+                        <div class="scenario-title"><i class="fas fa-car"></i> Scenario 1: Motion Analysis</div>
+                        <p>A car starts its journey from rest and moves along a straight road with uniform acceleration. After 5 seconds, its velocity becomes 20 m/s. The driver then applies brakes, due to which the car slows down and comes to rest in the next 10 seconds. The motion of the car is carefully analyzed using basic equations of motion.</p>
+                    </div>
+                    <table class="model-paper-table">
+                        <thead><tr><th>#</th><th>Question</th><th>Options</th></tr></thead>
+                        <tbody>
+                            <tr><td>41</td><td>What is the value of acceleration of the car during the first 5 seconds of motion?</td><td><span class="mcq-option opt-a">A</span> 2 m/s^2 <span class="mcq-option opt-b">B</span> 4 m/s^2 <span class="mcq-option opt-c">C</span> 5 m/s^2 <span class="mcq-option opt-d">D</span> 10 m/s^2</td></tr>
+                            <tr><td>42</td><td>What is the magnitude of deceleration of the car when brakes are applied?</td><td><span class="mcq-option opt-a">A</span> 1 m/s^2 <span class="mcq-option opt-b">B</span> 2 m/s^2 <span class="mcq-option opt-c">C</span> 3 m/s^2 <span class="mcq-option opt-d">D</span> 4 m/s^2</td></tr>
+                            <tr><td>43</td><td>The motion of the car during the first phase (before braking) can be described as:</td><td><span class="mcq-option opt-a">A</span> Uniform velocity <span class="mcq-option opt-b">B</span> Uniform acceleration <span class="mcq-option opt-c">C</span> Variable acceleration <span class="mcq-option opt-d">D</span> Zero acceleration</td></tr>
+                            <tr><td>44</td><td>The motion of the car during braking represents:</td><td><span class="mcq-option opt-a">A</span> Positive acceleration <span class="mcq-option opt-b">B</span> Uniform acceleration <span class="mcq-option opt-c">C</span> Negative acceleration <span class="mcq-option opt-d">D</span> Zero acceleration</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="scenario-box" style="margin-top: 30px;">
+                        <div class="scenario-title"><i class="fas fa-book"></i> Scenario 2: Work & Power</div>
+                        <p>A student lifts a book vertically upward by applying a constant force. The weight of the book is 10 N and it is lifted to a height of 2 m in 2 seconds. The student observes the work done on the book and calculates the power developed during this process.</p>
+                    </div>
+                    <table class="model-paper-table">
+                        <thead><tr><th>#</th><th>Question</th><th>Options</th></tr></thead>
+                        <tbody>
+                            <tr><td>45</td><td>How much work is done by the student in lifting the book to the given height?</td><td><span class="mcq-option opt-a">A</span> 10 J <span class="mcq-option opt-b">B</span> 20 J <span class="mcq-option opt-c">C</span> 30 J <span class="mcq-option opt-d">D</span> 40 J</td></tr>
+                            <tr><td>46</td><td>What is the value of power developed by the student during this process?</td><td><span class="mcq-option opt-a">A</span> 5 W <span class="mcq-option opt-b">B</span> 10 W <span class="mcq-option opt-c">C</span> 15 W <span class="mcq-option opt-d">D</span> 20 W</td></tr>
+                            <tr><td>47</td><td>The force applied by the student to lift the book is equal to:</td><td><span class="mcq-option opt-a">A</span> 5 N <span class="mcq-option opt-b">B</span> 10 N <span class="mcq-option opt-c">C</span> 20 N <span class="mcq-option opt-d">D</span> 2 N</td></tr>
+                            <tr><td>48</td><td>While lifting the book, the energy gained by the book is mainly:</td><td><span class="mcq-option opt-a">A</span> Kinetic energy <span class="mcq-option opt-b">B</span> Potential energy <span class="mcq-option opt-c">C</span> Heat energy <span class="mcq-option opt-d">D</span> Sound energy</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="scenario-box" style="margin-top: 30px;">
+                        <div class="scenario-title"><i class="fas fa-compress-arrows-alt"></i> Scenario 3: Hooke's Law</div>
+                        <p>A metal spring is stretched by applying an external force. When a force of 20 N is applied, the extension produced in the spring is 2 m. The spring obeys Hooke's Law and returns to its original shape when the applied force is removed.</p>
+                    </div>
+                    <table class="model-paper-table">
+                        <thead><tr><th>#</th><th>Question</th><th>Options</th></tr></thead>
+                        <tbody>
+                            <tr><td>49</td><td>What is the value of the spring constant (k) for the given spring?</td><td><span class="mcq-option opt-a">A</span> 5 N/m <span class="mcq-option opt-b">B</span> 10 N/m <span class="mcq-option opt-c">C</span> 15 N/m <span class="mcq-option opt-d">D</span> 20 N/m</td></tr>
+                            <tr><td>50</td><td>The relationship between applied force and extension in the spring is:</td><td><span class="mcq-option opt-a">A</span> Inversely proportional <span class="mcq-option opt-b">B</span> Directly proportional <span class="mcq-option opt-c">C</span> Constant <span class="mcq-option opt-d">D</span> Zero</td></tr>
+                            <tr><td>51</td><td>If the applied force on the spring is increased, the extension of the spring will:</td><td><span class="mcq-option opt-a">A</span> Decrease <span class="mcq-option opt-b">B</span> Increase <span class="mcq-option opt-c">C</span> Remain constant <span class="mcq-option opt-d">D</span> Become zero</td></tr>
+                            <tr><td>52</td><td>The behavior of the spring described in the scenario follows:</td><td><span class="mcq-option opt-a">A</span> Newton's Law of Motion <span class="mcq-option opt-b">B</span> Hooke's Law <span class="mcq-option opt-c">C</span> Ohm's Law <span class="mcq-option opt-d">D</span> Law of Gravitation</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div id="scenario4-5" class="demo-content">
+                    <div class="scenario-box">
+                        <div class="scenario-title"><i class="fas fa-magnet"></i> Scenario 4: Magnetism</div>
+                        <p>A magnet is brought close to a piece of soft iron. Due to the presence of the magnetic field, the iron becomes magnetized. However, when the magnet is removed, the iron quickly loses its magnetism. This shows the temporary nature of magnetization in certain materials.</p>
+                    </div>
+                    <table class="model-paper-table">
+                        <thead><tr><th>#</th><th>Question</th><th>Options</th></tr></thead>
+                        <tbody>
+                            <tr><td>53</td><td>When placed near a magnet, the soft iron piece becomes:</td><td><span class="mcq-option opt-a">A</span> A permanent magnet <span class="mcq-option opt-b">B</span> A temporary magnet <span class="mcq-option opt-c">C</span> Non-magnetic material <span class="mcq-option opt-d">D</span> Electrically charged</td></tr>
+                            <tr><td>54</td><td>The type of magnetism shown by the soft iron in this situation is:</td><td><span class="mcq-option opt-a">A</span> Permanent magnetism <span class="mcq-option opt-b">B</span> Temporary magnetism <span class="mcq-option opt-c">C</span> Electrical magnetism <span class="mcq-option opt-d">D</span> Nuclear magnetism</td></tr>
+                            <tr><td>55</td><td>The magnetic force involved in this interaction is classified as:</td><td><span class="mcq-option opt-a">A</span> Contact force <span class="mcq-option opt-b">B</span> Non-contact force <span class="mcq-option opt-c">C</span> Frictional force <span class="mcq-option opt-d">D</span> Mechanical force</td></tr>
+                            <tr><td>56</td><td>When the external magnet is removed, the soft iron piece:</td><td><span class="mcq-option opt-a">A</span> Gains permanent magnetism <span class="mcq-option opt-b">B</span> Loses its magnetism <span class="mcq-option opt-c">C</span> Becomes stronger magnet <span class="mcq-option opt-d">D</span> Remains magnetized permanently</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="scenario-box" style="margin-top: 30px;">
+                        <div class="scenario-title"><i class="fas fa-apple-alt"></i> Scenario 5: Free Fall</div>
+                        <p>A ball is dropped freely from a certain height above the ground. It moves downward under the influence of gravity and reaches the ground in 4 seconds. During its motion, the speed of the ball increases uniformly while air resistance is neglected.</p>
+                    </div>
+                    <table class="model-paper-table">
+                        <thead><tr><th>#</th><th>Question</th><th>Options</th></tr></thead>
+                        <tbody>
+                            <tr><td>57</td><td>What is the value of acceleration acting on the ball during its motion?</td><td><span class="mcq-option opt-a">A</span> 9.8 m/s^2 <span class="mcq-option opt-b">B</span> 0 m/s^2 <span class="mcq-option opt-c">C</span> 4 m/s^2 <span class="mcq-option opt-d">D</span> 2 m/s^2</td></tr>
+                            <tr><td>58</td><td>The motion of the ball during free fall can be described as:</td><td><span class="mcq-option opt-a">A</span> Uniform velocity <span class="mcq-option opt-b">B</span> Uniform acceleration <span class="mcq-option opt-c">C</span> Zero acceleration <span class="mcq-option opt-d">D</span> Variable velocity</td></tr>
+                            <tr><td>59</td><td>What is the velocity of the ball just before it hits the ground?</td><td><span class="mcq-option opt-a">A</span> 9.8 m/s <span class="mcq-option opt-b">B</span> 19.6 m/s <span class="mcq-option opt-c">C</span> 39.2 m/s <span class="mcq-option opt-d">D</span> 4 m/s</td></tr>
+                            <tr><td>60</td><td>During the fall of the ball, the energy conversion taking place is:</td><td><span class="mcq-option opt-a">A</span> KE into PE <span class="mcq-option opt-b">B</span> PE into KE <span class="mcq-option opt-c">C</span> Heat into KE <span class="mcq-option opt-d">D</span> KE into heat</td></tr>
+                        </tbody>
+                    </table>
+
+                    <div class="formula-box" style="margin-top: 30px; display: block; text-align: center;">
+                        <i class="fas fa-calculator" style="margin-right: 10px;"></i>
+                        Key Formulas: v = d/t | W = F.d | PE = mgh | P = W/t | F = ma | a = Delta v/Delta t | tau = rF | F = kx | v_f = v_i + at | g = 9.8 m/s^2
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 6: COMPLETE MODEL PAPER - Section B (Subjective) -->
+        <div class="slide" id="slide-6">
+            <div class="section-tag">
+                <i class="fas fa-pen-to-square"></i>
+                Complete Model Paper 2026-2027
+            </div>
+            <h1>Section B: Subjective Questions (30 Marks)</h1>
+            <p class="subtitle">Time Allowed: 1.30 hour | Total Marks: 30 | Answer all questions on E-sheet</p>
+
+            <div class="interactive-demo">
+                <div class="demo-tabs">
+                    <button class="demo-tab active" onclick="showTab('q2q3')">Q2 & Q3</button>
+                    <button class="demo-tab" onclick="showTab('q4q5')">Q4 & Q5</button>
+                    <button class="demo-tab" onclick="showTab('q6')">Q6</button>
+                </div>
+
+                <div id="q2q3" class="demo-content active">
+                    <!-- Q2 -->
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; margin-bottom: 20px;">
+                        <h3 style="color: var(--accent);"><i class="fas fa-question-circle"></i> Question 2 <span class="marks-badge">6 Marks</span></h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--success);">
+                                <h4 style="color: var(--success); margin-bottom: 10px;"><i class="fas fa-leaf"></i> Option A (3+3)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    Describe the <strong>long-term advantages</strong> of using renewable energy sources. Also give the <strong>limitations</strong> of non-renewable sources. (Three points each)
+                                </p>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem;">
+                                        <i class="fas fa-chalkboard"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem;">Teaching Tip</h4>
+                                        <p style="font-size: 0.8rem;">Students must write exactly 3 points for each part. Use bullet points. Each point = 1 mark.</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent3);">
+                                <h4 style="color: var(--accent3); margin-bottom: 10px;"><i class="fas fa-magnet"></i> Option B (1+5)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    <strong>What are soft magnetic materials?</strong> Discuss the magnetic shielding effect of soft magnetic materials.
+                                </p>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem; background: var(--accent3);">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem; color: var(--accent3);">Teaching Tip</h4>
+                                        <p style="font-size: 0.8rem;">Definition = 1 mark. Shielding effect explanation = 5 marks. Include diagram if possible.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="or-divider">OR</div>
+                    </div>
+
+                    <!-- Q3 -->
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px;">
+                        <h3 style="color: var(--accent);"><i class="fas fa-question-circle"></i> Question 3 <span class="marks-badge">6 Marks</span></h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--success);">
+                                <h4 style="color: var(--success); margin-bottom: 10px;"><i class="fas fa-roller-coaster"></i> Option A (2x3)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    A roller coaster car of mass <strong>500 kg</strong> starts from rest at the top of a hill <strong>20 m</strong> high.<br><br>
+                                    a. Calculate its <strong>Gravitational PE</strong> at the top.<br>
+                                    b. Assuming no friction, calculate its <strong>Kinetic Energy (KE)</strong> at the bottom of the hill.<br>
+                                    c. How friction and air resistance affect KE in real situation?
+                                </p>
+                                <div class="formula-box" style="font-size: 0.85rem; margin-top: 10px;">
+                                    PE = mgh | KE = 1/2 mv^2 | g = 9.8 m/s^2
+                                </div>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem;">
+                                        <i class="fas fa-calculator"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem;">Solution Guide</h4>
+                                        <p style="font-size: 0.8rem;">a) PE = 500 x 9.8 x 20 = 98,000 J (2 marks)<br>b) KE = PE = 98,000 J (conservation) (2 marks)<br>c) Friction reduces KE, converts to heat (2 marks)</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent3);">
+                                <h4 style="color: var(--accent3); margin-bottom: 10px;"><i class="fas fa-wrench"></i> Option B (3+3)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    A mechanic applies <strong>80 N</strong> force on a <strong>0.3 m</strong> spanner to loosen a tight nut. He increases the distance to <strong>0.6 m</strong> by using a longer spanner extension.<br><br>
+                                    a. <strong>Why</strong> the nut becomes easier to loosen with longer spanner?<br>
+                                    b. <strong>Calculate</strong> the amount of force applied on longer spanner to loosen the same nut.
+                                </p>
+                                <div class="formula-box" style="font-size: 0.85rem; margin-top: 10px;">
+                                    tau = rF | If tau constant, F = tau/r
+                                </div>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem; background: var(--accent3);">
+                                        <i class="fas fa-lightbulb"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem; color: var(--accent3);">Solution Guide</h4>
+                                        <p style="font-size: 0.8rem;">a) Longer lever arm = less force needed (torque principle) (3 marks)<br>b) tau = 80 x 0.3 = 24 Nm. New F = 24/0.6 = 40 N (3 marks)</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="or-divider">OR</div>
+                    </div>
+                </div>
+
+                <div id="q4q5" class="demo-content">
+                    <!-- Q4 -->
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px; margin-bottom: 20px;">
+                        <h3 style="color: var(--accent);"><i class="fas fa-question-circle"></i> Question 4 <span class="marks-badge">5-6 Marks</span></h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--success);">
+                                <h4 style="color: var(--success); margin-bottom: 10px;"><i class="fas fa-car-side"></i> Option A (2+4)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    <strong>On what principle</strong> hydraulic brakes in vehicles work? <strong>How</strong> the system multiplies force to stop the vehicle effectively? <strong>Make a neat sketch.</strong>
+                                </p>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem;">
+                                        <i class="fas fa-pencil"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem;">Marking Breakdown</h4>
+                                        <p style="font-size: 0.8rem;">Principle (Pascal's Law) = 2 marks<br>Force multiplication explanation = 2 marks<br>Neat sketch = 2 marks</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent3);">
+                                <h4 style="color: var(--accent3); margin-bottom: 10px;"><i class="fas fa-magnet"></i> Option B (3+2+1)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    <strong>Explain the domain theory</strong> of magnetism. <strong>Discuss</strong> the magnetic field of a bar magnet. <strong>Also draw</strong> its magnetic field lines showing direction.
+                                </p>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem; background: var(--accent3);">
+                                        <i class="fas fa-pencil"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem; color: var(--accent3);">Marking Breakdown</h4>
+                                        <p style="font-size: 0.8rem;">Domain theory = 3 marks<br>Magnetic field discussion = 2 marks<br>Field lines diagram = 1 mark</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="or-divider">OR</div>
+                    </div>
+
+                    <!-- Q5 -->
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px;">
+                        <h3 style="color: var(--accent);"><i class="fas fa-question-circle"></i> Question 5 <span class="marks-badge">5-6 Marks</span></h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--success);">
+                                <h4 style="color: var(--success); margin-bottom: 10px;"><i class="fas fa-chart-line"></i> Option A (2+2+2)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    A <strong>speed-time graph</strong> of a car shows the speed increasing from 0 to 15 m/s in 5 seconds, then staying constant for the next 5 seconds, and finally decreasing back to 0 m/s in 3 seconds.<br><br>
+                                    a. <strong>Identify</strong> the type of motion in each interval (0-5 s, 5-10 s, 10-13 s).<br>
+                                    b. <strong>Calculate</strong> the acceleration during the first 5 seconds.<br>
+                                    c. <strong>Calculate</strong> the deceleration during the last 3 seconds.
+                                </p>
+                                <div style="background: rgba(0,0,0,0.3); padding: 12px; border-radius: 8px; margin-top: 10px; text-align: center;">
+                                    <div style="font-size: 0.8rem; color: #94a3b8;">Speed (m/s)</div>
+                                    <div style="display: flex; align-items: flex-end; justify-content: center; gap: 2px; height: 60px; margin: 5px 0;">
+                                        <div style="width: 30px; background: var(--success); height: 0%; border-radius: 2px 2px 0 0;"></div>
+                                        <div style="width: 30px; background: var(--success); height: 50%; border-radius: 2px 2px 0 0;"></div>
+                                        <div style="width: 30px; background: var(--success); height: 100%; border-radius: 2px 2px 0 0;"></div>
+                                        <div style="width: 30px; background: var(--accent); height: 100%; border-radius: 0;"></div>
+                                        <div style="width: 30px; background: var(--accent); height: 100%; border-radius: 0;"></div>
+                                        <div style="width: 30px; background: var(--danger); height: 60%; border-radius: 2px 2px 0 0;"></div>
+                                        <div style="width: 30px; background: var(--danger); height: 20%; border-radius: 2px 2px 0 0;"></div>
+                                        <div style="width: 30px; background: var(--danger); height: 0%; border-radius: 2px 2px 0 0;"></div>
+                                    </div>
+                                    <div style="font-size: 0.8rem; color: #94a3b8;">0 &nbsp;&nbsp; 5 &nbsp;&nbsp; 10 &nbsp;&nbsp; 13 Time (s)</div>
+                                </div>
+                                <div class="formula-box" style="font-size: 0.85rem; margin-top: 10px;">
+                                    a = (v-u)/t | Slope = acceleration | Area = distance
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent3);">
+                                <h4 style="color: var(--accent3); margin-bottom: 10px;"><i class="fas fa-bolt"></i> Option B (2+2+2)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    a. <strong>Describe power</strong> as the rate of doing work also write its formula.<br>
+                                    b. <strong>State</strong> the SI units of power and work.<br>
+                                    c. A person does <strong>300 J</strong> of work in <strong>10 s</strong>. Calculate the power.
+                                </p>
+                                <div class="formula-box" style="font-size: 0.85rem; margin-top: 10px;">
+                                    P = W/t | Unit of Power: Watt (W) | Unit of Work: Joule (J)
+                                </div>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem; background: var(--accent3);">
+                                        <i class="fas fa-calculator"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem; color: var(--accent3);">Solution</h4>
+                                        <p style="font-size: 0.8rem;">c) P = 300/10 = 30 W<br>Each part = 2 marks</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="or-divider">OR</div>
+                    </div>
+                </div>
+
+                <div id="q6" class="demo-content">
+                    <!-- Q6 -->
+                    <div style="background: var(--glass); border: 1px solid var(--glass-border); border-radius: 16px; padding: 24px;">
+                        <h3 style="color: var(--accent);"><i class="fas fa-question-circle"></i> Question 6 <span class="marks-badge">6 Marks</span></h3>
+                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-top: 15px;">
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--success);">
+                                <h4 style="color: var(--success); margin-bottom: 10px;"><i class="fas fa-running"></i> Option A (6 Marks)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    <strong>What are different types of motion?</strong> Give two examples of each.
+                                </p>
+                                <div style="margin-top: 15px; padding: 12px; background: rgba(34,197,94,0.1); border-radius: 8px;">
+                                    <p style="font-size: 0.85rem; color: #86efac;">
+                                        <strong>Expected Answer Structure:</strong><br>
+                                        1. Translatory Motion (2 examples)<br>
+                                        2. Rotatory Motion (2 examples)<br>
+                                        3. Vibratory/Oscillatory Motion (2 examples)<br>
+                                        4. Circular Motion (2 examples)<br>
+                                        5. Random Motion (2 examples)<br>
+                                        Each type with examples = 1-1.5 marks
+                                    </p>
+                                </div>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem;">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem;">Quality Check</h4>
+                                        <p style="font-size: 0.8rem;">Examples must be distinct and clear. "Car moving on road" is better than "something moving."</p>
+                                    </div>
+                                </div>
+                            </div>
+                            <div style="background: rgba(0,0,0,0.2); padding: 16px; border-radius: 12px; border-left: 4px solid var(--accent3);">
+                                <h4 style="color: var(--accent3); margin-bottom: 10px;"><i class="fas fa-balance-scale"></i> Option B (6 Marks)</h4>
+                                <p style="font-size: 0.9rem; color: #cbd5e1; line-height: 1.6;">
+                                    <strong>Describe the three states of equilibrium.</strong> For each give one clear daily life example.
+                                </p>
+                                <div style="margin-top: 15px; padding: 12px; background: rgba(192,132,252,0.1); border-radius: 8px;">
+                                    <p style="font-size: 0.85rem; color: #d8b4fe;">
+                                        <strong>Expected Answer Structure:</strong><br>
+                                        1. <strong>Stable Equilibrium:</strong> CG rises when displaced. Example: Book lying flat on table.<br>
+                                        2. <strong>Unstable Equilibrium:</strong> CG lowers when displaced. Example: Pencil balanced on tip.<br>
+                                        3. <strong>Neutral Equilibrium:</strong> CG remains same when displaced. Example: Ball on flat surface.<br>
+                                        Each state with example = 2 marks
+                                    </p>
+                                </div>
+                                <div class="teacher-tip" style="margin-top: 15px; margin-bottom: 0;">
+                                    <div class="teacher-tip-icon" style="width: 35px; height: 35px; font-size: 0.9rem; background: var(--accent3);">
+                                        <i class="fas fa-star"></i>
+                                    </div>
+                                    <div class="teacher-tip-content">
+                                        <h4 style="font-size: 0.9rem; color: var(--accent3);">Quality Check</h4>
+                                        <p style="font-size: 0.8rem;">Examples must explain WHY it's that equilibrium type. "Book on table because CG rises when tilted" scores full marks.</p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="or-divider">OR</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="formula-box" style="margin-top: 30px; display: block; text-align: center;">
+                <i class="fas fa-book" style="margin-right: 10px;"></i>
+                Complete Formula Sheet: v = d/t | W = F.d | w = mg | PE = mgh | g = 9.8 m/s^2 | a = Delta v/Delta t | F = Delta p/Delta t | tau = rF | P = mgh/t | F = kx | Delta p = F Delta t | v_f = v_i + at | F = ma | P = F/A
+            </div>
+        </div>
+
+        <!-- SLIDE 7: Teaching Strategies -->
+        <div class="slide" id="slide-7">
+            <div class="section-tag">
+                <i class="fas fa-chalkboard-user"></i>
+                Pedagogy
+            </div>
+            <h1>How to Teach for the New Pattern</h1>
+            <p class="subtitle">Actionable strategies for teachers to prepare students effectively</p>
+            <div class="cards-grid">
+                <div class="card animate-in">
+                    <div class="card-icon" style="background: var(--gradient-1);">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h3>1. Map Every Topic to Cognitive Levels</h3>
+                    <p>Before teaching any chapter, identify which SLOs are Knowledge, Understanding, or Application-based.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon" style="background: rgba(34,197,94,0.2); color: var(--success);">K</span>Definitions, units, formulas -> Knowledge</li>
+                        <li><span class="feature-icon" style="background: rgba(56,189,248,0.2); color: var(--accent);">U</span>Explanations, comparisons -> Understanding</li>
+                        <li><span class="feature-icon" style="background: rgba(192,132,252,0.2); color: var(--accent3);">A</span>Calculations, derivations -> Application</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-1">
+                    <div class="card-icon" style="background: var(--gradient-2);">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>2. Use Scenario-Based Learning</h3>
+                    <p>Create real-world scenarios in class that combine multiple concepts, just like the exam.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-car"></i></span>Car motion (acceleration + braking)</li>
+                        <li><span class="feature-icon"><i class="fas fa-bolt"></i></span>Electrical circuits (Ohm's law + power)</li>
+                        <li><span class="feature-icon"><i class="fas fa-magnet"></i></span>Magnetic experiments (attraction/repulsion)</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-2">
+                    <div class="card-icon" style="background: var(--gradient-3);">
+                        <i class="fas fa-stopwatch"></i>
+                    </div>
+                    <h3>3. Practice Time Management</h3>
+                    <p>Conduct timed tests regularly so students learn to allocate time properly.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-clock"></i></span>MCQs: 1 minute per question</li>
+                        <li><span class="feature-icon"><i class="fas fa-clock"></i></span>Short questions: 5-7 minutes</li>
+                        <li><span class="feature-icon"><i class="fas fa-clock"></i></span>Long questions: 12-15 minutes</li>
+                        <li><span class="feature-icon"><i class="fas fa-clock"></i></span>Review: 10 minutes buffer</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-3">
+                    <div class="card-icon" style="background: var(--gradient-4);">
+                        <i class="fas fa-pencil-ruler"></i>
+                    </div>
+                    <h3>4. Emphasize Diagrams & Presentation</h3>
+                    <p>Neat diagrams and organized answers score higher. Train students from day one.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-draw-polygon"></i></span>Use pencil for all diagrams</li>
+                        <li><span class="feature-icon"><i class="fas fa-tag"></i></span>Label every part clearly</li>
+                        <li><span class="feature-icon"><i class="fas fa-arrow-right"></i></span>Show directions with arrows</li>
+                        <li><span class="feature-icon"><i class="fas fa-ruler"></i></span>Use ruler for straight lines</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-4">
+                    <div class="card-icon" style="background: var(--gradient-5);">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>5. Develop Conceptual Thinking</h3>
+                    <p>Ask "why" and "how" questions, not just "what." Encourage critical thinking.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon"><i class="fas fa-question"></i></span>Why does this happen?</li>
+                        <li><span class="feature-icon"><i class="fas fa-question"></i></span>How is this related to...?</li>
+                        <li><span class="feature-icon"><i class="fas fa-question"></i></span>What if we changed...?</li>
+                        <li><span class="feature-icon"><i class="fas fa-question"></i></span>Can you prove this?</li>
+                    </ul>
+                </div>
+                <div class="card animate-in delay-4">
+                    <div class="card-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                        <i class="fas fa-vial"></i>
+                    </div>
+                    <h3>6. Regular Formative Assessment</h3>
+                    <p>Weekly quizzes mixing all three cognitive levels to build exam stamina.</p>
+                    <ul class="feature-list">
+                        <li><span class="feature-icon" style="background: rgba(34,197,94,0.2); color: var(--success);">K</span>Monday: Knowledge recall quiz</li>
+                        <li><span class="feature-icon" style="background: rgba(56,189,248,0.2); color: var(--accent);">U</span>Wednesday: Understanding check</li>
+                        <li><span class="feature-icon" style="background: rgba(192,132,252,0.2); color: var(--accent3);">A</span>Friday: Application problem set</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 8: Assessment Rubrics -->
+        <div class="slide" id="slide-8">
+            <div class="section-tag">
+                <i class="fas fa-chart-bar"></i>
+                Evaluation
+            </div>
+            <h1>Marking Scheme & Rubrics</h1>
+            <p class="subtitle">How teachers should evaluate student responses across cognitive levels</p>
+            <div class="interactive-demo">
+                <div class="demo-tabs">
+                    <button class="demo-tab active" onclick="showTab('knowledge-rubric')">Knowledge (K)</button>
+                    <button class="demo-tab" onclick="showTab('understanding-rubric')">Understanding (U)</button>
+                    <button class="demo-tab" onclick="showTab('application-rubric')">Application (A)</button>
+                </div>
+                <div id="knowledge-rubric" class="demo-content active">
+                    <div class="cards-grid" style="grid-template-columns: 1fr;">
+                        <div class="card">
+                            <h3 style="color: var(--success);"><i class="fas fa-check-double"></i> Knowledge-Based Marking Criteria</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px;">
+                                <div style="background: rgba(34,197,94,0.1); border: 1px solid rgba(34,197,94,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--success); margin-bottom: 10px;">Full Marks (100%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Exact definition or fact recalled correctly. No ambiguity. Proper terminology used.</p>
+                                </div>
+                                <div style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--warning); margin-bottom: 10px;">Partial Marks (50%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Correct concept but incomplete answer. Missing one key term or slightly imprecise.</p>
+                                </div>
+                                <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--danger); margin-bottom: 10px;">No Marks (0%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Wrong concept, irrelevant answer, or completely blank response.</p>
+                                </div>
+                            </div>
+                            <div class="teacher-tip" style="margin-top: 20px;">
+                                <div class="teacher-tip-icon">
+                                    <i class="fas fa-clipboard-check"></i>
+                                </div>
+                                <div class="teacher-tip-content">
+                                    <h4>Teacher Note</h4>
+                                    <p>For Knowledge questions, accept synonyms but insist on key terms. For example, "rate of change of velocity" and "change in velocity per unit time" both describe acceleration. However, "speeding up" is too informal and should get partial marks only.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="understanding-rubric" class="demo-content">
+                    <div class="cards-grid" style="grid-template-columns: 1fr;">
+                        <div class="card">
+                            <h3 style="color: var(--accent);"><i class="fas fa-brain"></i> Understanding-Based Marking Criteria</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px;">
+                                <div style="background: rgba(56,189,248,0.1); border: 1px solid rgba(56,189,248,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--accent); margin-bottom: 10px;">Full Marks (100%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Clear explanation in own words. Logical flow. Correct reasoning. All parts of question addressed.</p>
+                                </div>
+                                <div style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--warning); margin-bottom: 10px;">Partial Marks (50-75%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Correct understanding but explanation lacks clarity. Some logical gaps. Missing one aspect of the question.</p>
+                                </div>
+                                <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--danger); margin-bottom: 10px;">No Marks (0%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Merely copied from book without understanding. Wrong explanation. No logical connection between ideas.</p>
+                                </div>
+                            </div>
+                            <div class="teacher-tip" style="margin-top: 20px;">
+                                <div class="teacher-tip-icon" style="background: var(--accent);">
+                                    <i class="fas fa-lightbulb"></i>
+                                </div>
+                                <div class="teacher-tip-content">
+                                    <h4 style="color: var(--accent);">Teacher Note</h4>
+                                    <p>For Understanding questions, reward students who explain in their OWN words. Do not penalize for grammatical errors if the physics concept is clear. Look for evidence of genuine comprehension, not memorized paragraphs.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div id="application-rubric" class="demo-content">
+                    <div class="cards-grid" style="grid-template-columns: 1fr;">
+                        <div class="card">
+                            <h3 style="color: var(--accent3);"><i class="fas fa-calculator"></i> Application-Based Marking Criteria</h3>
+                            <div style="display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 15px; margin-top: 20px;">
+                                <div style="background: rgba(192,132,252,0.1); border: 1px solid rgba(192,132,252,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--accent3); margin-bottom: 10px;">Full Marks (100%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Correct formula, correct substitution, correct calculation, correct unit. All steps shown clearly.</p>
+                                </div>
+                                <div style="background: rgba(245,158,11,0.1); border: 1px solid rgba(245,158,11,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--warning); margin-bottom: 10px;">Partial Marks (50-75%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">Correct formula but calculation error. OR Correct method but wrong formula. OR Missing units.</p>
+                                </div>
+                                <div style="background: rgba(239,68,68,0.1); border: 1px solid rgba(239,68,68,0.3); border-radius: 12px; padding: 20px;">
+                                    <h4 style="color: var(--danger); margin-bottom: 10px;">No Marks (0%)</h4>
+                                    <p style="font-size: 0.85rem; color: #94a3b8;">No formula shown. Random numbers. Completely wrong approach. No attempt at problem-solving.</p>
+                                </div>
+                            </div>
+                            <div class="teacher-tip" style="margin-top: 20px;">
+                                <div class="teacher-tip-icon" style="background: var(--accent3);">
+                                    <i class="fas fa-star"></i>
+                                </div>
+                                <div class="teacher-tip-content">
+                                    <h4 style="color: var(--accent3);">Teacher Note</h4>
+                                    <p>For Application questions, ALWAYS give marks for correct formula and method even if final answer is wrong. This encourages students to show their work. Deduct marks only for missing units or significant figure errors if specified in the question.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 9: Action Plan -->
+        <div class="slide" id="slide-9">
+            <div class="section-tag">
+                <i class="fas fa-rocket"></i>
+                Implementation
+            </div>
+            <h1>Your 4-Week Action Plan</h1>
+            <p class="subtitle">A structured roadmap for teachers to implement the new pattern effectively</p>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-number">1</div>
+                    <h3>Week 1: Understanding the Pattern</h3>
+                    <p style="color: #94a3b8; margin-bottom: 15px;">
+                        Study the new pattern thoroughly. Analyze model papers. Identify cognitive levels for each chapter.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--success); margin-right: 8px;"></i>Review all SLOs with cognitive level tags
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--success); margin-right: 8px;"></i>Solve model paper yourself first
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--success); margin-right: 8px;"></i>Create chapter-wise question bank
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--success); margin-right: 8px;"></i>Prepare marking rubrics
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">2</div>
+                    <h3>Week 2: Classroom Integration</h3>
+                    <p style="color: #94a3b8; margin-bottom: 15px;">
+                        Start teaching with cognitive level awareness. Use scenario-based examples in every lesson.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent); margin-right: 8px;"></i>Label each topic: K, U, or A
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent); margin-right: 8px;"></i>Use 3 question types per lesson
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent); margin-right: 8px;"></i>Practice scenario discussions
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent); margin-right: 8px;"></i>Demonstrate diagram techniques
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">3</div>
+                    <h3>Week 3: Assessment & Feedback</h3>
+                    <p style="color: #94a3b8; margin-bottom: 15px;">
+                        Conduct formative assessments. Provide detailed feedback using the new rubrics.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent3); margin-right: 8px;"></i>Weekly mixed cognitive level quiz
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent3); margin-right: 8px;"></i>Peer review using rubrics
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent3); margin-right: 8px;"></i>Individual feedback sessions
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--accent3); margin-right: 8px;"></i>Track student progress by level
+                        </div>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-number">4</div>
+                    <h3>Week 4: Mock Exam & Refinement</h3>
+                    <p style="color: #94a3b8; margin-bottom: 15px;">
+                        Full mock exam under exam conditions. Analyze results and refine teaching approach.
+                    </p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--warning); margin-right: 8px;"></i>Full 3-hour mock exam
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--warning); margin-right: 8px;"></i>Cognitive level-wise analysis
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--warning); margin-right: 8px;"></i>Identify weak areas per student
+                        </div>
+                        <div style="background: rgba(0,0,0,0.2); padding: 12px; border-radius: 8px; font-size: 0.85rem;">
+                            <i class="fas fa-check" style="color: var(--warning); margin-right: 8px;"></i>Remedial teaching plan
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="teacher-tip" style="margin-top: 40px;">
+                <div class="teacher-tip-icon" style="background: var(--accent);">
+                    <i class="fas fa-quote-left"></i>
+                </div>
+                <div class="teacher-tip-content">
+                    <h4 style="color: var(--accent);">Remember the Vision</h4>
+                    <p><strong>"Learn with understanding, Prepare for success, Perform with confidence, Achieve your dreams."</strong><br><br>
+                    This is not just a new paper pattern - it is a transformation in how we teach physics. When students understand WHY things happen, not just WHAT happens, they become true physicists. Make every lesson count!</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLIDE 10: Summary & Key Takeaways -->
+        <div class="slide hero-slide" id="slide-10">
+            <div class="hero-badge animate-in">
+                <i class="fas fa-graduation-cap"></i>
+                Summary & Key Takeaways
+            </div>
+            <h1 class="animate-in delay-1">Master the New Pattern</h1>
+            <p class="subtitle animate-in delay-2">Essential reminders for effective teaching</p>
+
+            <div class="hero-stats animate-in delay-3" style="grid-template-columns: repeat(2, 1fr); max-width: 800px;">
+                <div class="stat-card">
+                    <div class="stat-number" style="font-size: 2rem;">50% MCQs</div>
+                    <div class="stat-label">60 Questions | 30 Marks | 1.5 Hours<br>Knowledge + Understanding + Application<br>5 Scenario-Based Sets</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-number" style="font-size: 2rem;">50% Subjective</div>
+                    <div class="stat-label">5 Questions with OR Choice | 30 Marks | 1.5 Hours<br>Short (3 marks) + Long (5-6 marks)<br>All Cognitive Levels Covered</div>
+                </div>
+            </div>
+
+            <div class="cards-grid animate-in delay-4" style="margin-top: 40px; max-width: 900px;">
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon" style="background: var(--gradient-1); margin: 0 auto 15px;">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h3>Knowledge</h3>
+                    <p style="font-size: 0.85rem;">Recall | Identify | Define<br>Key Words: What, Who, When, List</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon" style="background: var(--gradient-3); margin: 0 auto 15px;">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>Understanding</h3>
+                    <p style="font-size: 0.85rem;">Explain | Describe | Compare<br>Key Words: Why, How, Discuss</p>
+                </div>
+                <div class="card" style="text-align: center;">
+                    <div class="card-icon" style="background: var(--gradient-5); margin: 0 auto 15px;">
+                        <i class="fas fa-calculator"></i>
+                    </div>
+                    <h3>Application</h3>
+                    <p style="font-size: 0.85rem;">Calculate | Solve | Apply<br>Key Words: Show, Find, Demonstrate</p>
+                </div>
+            </div>
+
+            <div class="teacher-tip animate-in delay-4" style="max-width: 900px; margin-top: 40px;">
+                <div class="teacher-tip-icon" style="background: var(--warning);">
+                    <i class="fas fa-star"></i>
+                </div>
+                <div class="teacher-tip-content">
+                    <h4 style="color: var(--warning);">Final Teacher Checklist</h4>
+                    <p style="font-size: 0.9rem;">
+                        <i class="fas fa-check-square" style="color: var(--success); margin-right: 8px;"></i>Map every chapter to K/U/A levels<br>
+                        <i class="fas fa-check-square" style="color: var(--success); margin-right: 8px;"></i>Use scenario-based practice weekly<br>
+                        <i class="fas fa-check-square" style="color: var(--success); margin-right: 8px;"></i>Train students in time management<br>
+                        <i class="fas fa-check-square" style="color: var(--success); margin-right: 8px;"></i>Emphasize neat diagrams and presentation<br>
+                        <i class="fas fa-check-square" style="color: var(--success); margin-right: 8px;"></i>Conduct regular formative assessments<br>
+                        <i class="fas fa-check-square" style="color: var(--success); margin-right: 8px;"></i>Provide feedback using cognitive level rubrics
+                    </p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <div class="nav-bar">
+        <button class="nav-btn" onclick="prevSlide()"><i class="fas fa-chevron-left"></i></button>
+        <div class="slide-counter"><span id="current">1</span> / <span id="total">10</span></div>
+        <button class="nav-btn" onclick="nextSlide()"><i class="fas fa-chevron-right"></i></button>
+    </div>
+
+    <script>
+        // Particle animation
+        const particlesContainer = document.getElementById('particles');
+        for (let i = 0; i < 50; i++) {
+            const particle = document.createElement('div');
+            particle.className = 'particle';
+            particle.style.left = Math.random() * 100 + '%';
+            particle.style.animationDelay = Math.random() * 15 + 's';
+            particle.style.animationDuration = (10 + Math.random() * 10) + 's';
+            particlesContainer.appendChild(particle);
+        }
+
+        // Slide navigation
+        let currentSlide = 1;
+        const totalSlides = 10;
+
+        function showSlide(n) {
+            const slides = document.querySelectorAll('.slide');
+            if (n > totalSlides) currentSlide = 1;
+            if (n < 1) currentSlide = totalSlides;
+
+            slides.forEach((slide, index) => {
+                if (index + 1 === currentSlide) {
+                    slide.style.display = 'flex';
+                    slide.scrollIntoView({ behavior: 'smooth' });
+                }
+            });
+
+            document.getElementById('current').textContent = currentSlide;
+        }
+
+        function nextSlide() {
+            currentSlide++;
+            if (currentSlide > totalSlides) currentSlide = 1;
+            showSlide(currentSlide);
+        }
+
+        function prevSlide() {
+            currentSlide--;
+            if (currentSlide < 1) currentSlide = totalSlides;
+            showSlide(currentSlide);
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === ' ') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+
+        // Tab switching for interactive demos
+        function showTab(tabId) {
+            // Hide all content in the same parent
+            const parent = event.target.closest('.interactive-demo');
+            parent.querySelectorAll('.demo-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            parent.querySelectorAll('.demo-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            document.getElementById(tabId).classList.add('active');
+            event.target.classList.add('active');
+        }
+
+        // Intersection Observer for animations
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.querySelectorAll('.animate-in').forEach(el => {
+                        el.style.opacity = '1';
+                        el.style.transform = 'translateY(0)';
+                    });
+                }
+            });
+        }, { threshold: 0.1 });
+
+        document.querySelectorAll('.slide').forEach(slide => {
+            observer.observe(slide);
+        });
+
+        // Initialize
+        showSlide(1);
+    </script>
+</body>
+</html>
